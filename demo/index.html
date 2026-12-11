@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sq-cover demo</title>
+
+  <!-- Step 1 of the install: settings, the stylesheet, and the pending snippet -->
+  <script>
+    window.sqCover = {
+      preset: 'stepped-bars',
+      menu: false,
+      links: true,
+      load: false
+    };
+  </script>
+  <link rel="stylesheet" href="../sq-cover.css">
+  <script>
+    /* sq-cover: start the page covered when the last page asked for a reveal */
+    (function () {
+      var next = null;
+      try { next = sessionStorage.getItem('sqcover:next'); } catch (e) { return; }
+      if (!next && !(window.sqCover && window.sqCover.load)) { return; }
+      var root = document.documentElement;
+      try { root.style.setProperty('--sqc-pending-color', JSON.parse(next).color || ''); } catch (e) { /* default colour */ }
+      root.classList.add('sq-cover-pending');
+      setTimeout(function () { root.classList.remove('sq-cover-pending'); }, 4000);
+    })();
+  </script>
+
+  <style>
+    /* Demo page only. Stands in for the Site Styles palette. */
+    :root {
+      --white-hsl: 40, 30%, 97%;
+      --black-hsl: 210, 14%, 9%;
+      --accent-hsl: 14, 78%, 52%;
+      --lightAccent-hsl: 40, 22%, 90%;
+      --darkAccent-hsl: 210, 12%, 26%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      color: hsla(var(--black-hsl), 1);
+      background: hsla(var(--white-hsl), 1);
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: minmax(280px, 340px) 1fr;
+      min-height: 100vh;
+    }
+
+    .panel {
+      padding: 28px 24px 40px;
+      border-right: 1px solid hsla(var(--black-hsl), 0.12);
+      background: hsla(var(--lightAccent-hsl), 1);
+    }
+
+    .panel h1 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+
+    .panel p {
+      margin: 0 0 20px;
+      font-size: 0.875rem;
+      color: hsla(var(--darkAccent-hsl), 1);
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.875rem;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      min-height: 34px;
+      padding: 4px 8px;
+      font: inherit;
+      color: inherit;
+      background: hsla(var(--white-hsl), 1);
+      border: 1px solid hsla(var(--black-hsl), 0.25);
+      border-radius: 6px;
+    }
+
+    .field input[type="color"] {
+      padding: 2px;
+    }
+
+    .field[hidden] {
+      display: none;
+    }
+
+    .actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      font: inherit;
+      font-weight: 600;
+      color: hsla(var(--white-hsl), 1);
+      text-decoration: none;
+      background: hsla(var(--black-hsl), 1);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn--ghost {
+      color: hsla(var(--black-hsl), 1);
+      background: transparent;
+      box-shadow: inset 0 0 0 1px hsla(var(--black-hsl), 0.35);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover svg {
+      transform: translateX(5px);
+    }
+
+    .btn:focus-visible,
+    .field select:focus-visible,
+    .field input:focus-visible {
+      outline: 2px solid hsla(var(--accent-hsl), 1);
+      outline-offset: 2px;
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8vw;
+    }
+
+    .stage .eyebrow {
+      margin: 0 0 12px;
+      font-size: 0.8125rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: hsla(var(--accent-hsl), 1);
+    }
+
+    .stage h2 {
+      margin: 0 0 16px;
+      font-size: clamp(2.25rem, 6vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .stage p {
+      max-width: 46ch;
+      margin: 0 0 12px;
+      color: hsla(var(--darkAccent-hsl), 1);
+    }
+
+    .log {
+      margin-top: 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8125rem;
+      color: hsla(var(--darkAccent-hsl), 1);
+    }
+
+    /* The panel stays above the cover so the picker is always usable. */
+    .panel {
+      position: relative;
+      z-index: 100000;
+    }
+
+    @media (max-width: 767px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        border-right: 0;
+        border-bottom: 1px solid hsla(var(--black-hsl), 0.12);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Preset picker -->
+    <aside class="panel">
+      <h1>sq-cover</h1>
+      <p>Pick a preset, then play it. The picker stays above the cover.</p>
+
+      <label class="field">
+        <span>Preset</span>
+        <select id="preset"></select>
+      </label>
+      <label class="field">
+        <span>Direction</span>
+        <select id="direction">
+          <option>up</option>
+          <option>down</option>
+          <option>left</option>
+          <option>right</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Origin</span>
+        <select id="origin">
+          <option>edge</option>
+          <option>centre</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Rows</span>
+        <input id="rows" type="number" min="1" max="30" placeholder="preset default">
+      </label>
+      <label class="field">
+        <span>Columns</span>
+        <input id="columns" type="number" min="1" max="30" placeholder="preset default">
+      </label>
+      <label class="field" id="tile-field">
+        <span>Tile motion</span>
+        <select id="tile">
+          <option>scale</option>
+          <option>slide</option>
+          <option>fade</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Easing</span>
+        <select id="easing">
+          <option value="">preset default</option>
+          <option>smooth</option>
+          <option>expo</option>
+          <option>out</option>
+          <option>linear</option>
+          <option>snappy</option>
+          <option>bouncy</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Open (seconds)</span>
+        <input id="openDuration" type="number" min="0" max="5" step="0.05" value="0.8">
+      </label>
+      <label class="field">
+        <span>Close (seconds)</span>
+        <input id="closeDuration" type="number" min="0" max="5" step="0.05" value="0.55">
+      </label>
+      <label class="field">
+        <span>Hold (seconds)</span>
+        <input id="hold" type="number" min="0" max="5" step="0.05" value="0.3">
+      </label>
+      <label class="field">
+        <span>Stagger (seconds)</span>
+        <input id="stagger" type="number" min="0" max="1" step="0.005" placeholder="preset default">
+      </label>
+      <label class="field">
+        <span>Colour</span>
+        <input id="color" type="color" value="#14181b">
+      </label>
+      <label class="field">
+        <span>Second colour</span>
+        <input id="color2" type="color" value="#e4532a">
+      </label>
+      <label class="field" id="image-field">
+        <span>Image (drift)</span>
+        <input id="image" type="text" value="drift-sample.svg">
+      </label>
+      <label class="field">
+        <span>Label</span>
+        <input id="label" type="text" placeholder="none">
+      </label>
+
+      <div class="actions">
+        <button class="btn" id="play" type="button">Play cover and reveal</button>
+        <button class="btn btn--ghost" id="toggle" type="button" aria-pressed="false">Open, as the menu would</button>
+        <a class="btn btn--ghost" id="next" href="index.html?page=2">
+          <span>Change page</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h16M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Stand-in page content -->
+    <main class="stage">
+      <p class="eyebrow" id="page-name">Page one</p>
+      <h2>One engine, ten ways to cover the screen.</h2>
+      <p>
+        "Play" covers, holds, then reveals in the same direction, as a page change does.
+        "Open" stays covered until you close it, and the close is the open reversed, as the menu does.
+      </p>
+      <p>"Change page" loads a real second page. It starts covered and plays the reveal.</p>
+      <p class="log" id="log" aria-live="polite">Events appear here.</p>
+    </main>
+
+  </div>
+
+  <script src="../sq-cover.js"></script>
+  <script>
+    /* Demo wiring only. Not part of the install. */
+    (function () {
+      var ids = ['preset', 'direction', 'origin', 'rows', 'columns', 'tile', 'easing',
+                 'openDuration', 'closeDuration', 'hold', 'stagger', 'color', 'color2', 'label', 'image'];
+      var presetSelect = document.getElementById('preset');
+      var toggle = document.getElementById('toggle');
+      var next = document.getElementById('next');
+      var log = document.getElementById('log');
+
+      window.sqCover.presets.forEach(function (name) {
+        var option = document.createElement('option');
+        option.textContent = name;
+        presetSelect.appendChild(option);
+      });
+
+      // Restore the last picks so they survive the page change.
+      var saved = {};
+      try { saved = JSON.parse(sessionStorage.getItem('sqcover-demo') || '{}'); } catch (e) { saved = {}; }
+      ids.forEach(function (id) {
+        if (saved[id] !== undefined) { document.getElementById(id).value = saved[id]; }
+      });
+      if (!saved.preset) { presetSelect.value = 'stepped-bars'; }
+
+      function options() {
+        var out = {};
+        ids.forEach(function (id) {
+          var value = document.getElementById(id).value;
+          if (value !== '') { out[id] = value; }
+        });
+        try { sessionStorage.setItem('sqcover-demo', JSON.stringify(out)); } catch (e) { /* ignore */ }
+        return out;
+      }
+
+      // Copy the picks onto the link as per-link attributes.
+      function syncLink() {
+        var o = options();
+        Object.keys(o).forEach(function (key) {
+          var attr = 'data-sqcover-' + key.replace(/[A-Z]/g, function (c) { return '-' + c.toLowerCase(); });
+          next.setAttribute(attr, o[key]);
+        });
+        document.getElementById('tile-field').hidden = (o.preset !== 'tiles');
+        document.getElementById('image-field').hidden = (o.preset !== 'drift');
+      }
+
+      ids.forEach(function (id) {
+        document.getElementById(id).addEventListener('input', syncLink);
+      });
+      syncLink();
+
+      document.getElementById('play').addEventListener('click', function () {
+        window.sqCover.play(options());
+      });
+
+      toggle.addEventListener('click', function () {
+        var isOpen = toggle.getAttribute('aria-pressed') === 'true';
+        if (isOpen) {
+          window.sqCover.close();
+        } else {
+          window.sqCover.open(options());
+        }
+        toggle.setAttribute('aria-pressed', String(!isOpen));
+        toggle.textContent = isOpen ? 'Open, as the menu would' : 'Close';
+      });
+
+      // Escape closes an open cover.
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-pressed') === 'true') { toggle.click(); }
+      });
+
+      ['open', 'covered', 'close', 'done'].forEach(function (name) {
+        document.addEventListener('sqcover:' + name, function (event) {
+          log.textContent = 'sqcover:' + name + '  (' + event.detail.preset + ')';
+        });
+      });
+
+      // Swap the page name and link so "Change page" goes back and forth.
+      if (/page=2/.test(window.location.search)) {
+        document.getElementById('page-name').textContent = 'Page two';
+        next.setAttribute('href', 'index.html');
+      }
+    })();
+  </script>
+</body>
+</html>

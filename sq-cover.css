@@ -1,0 +1,243 @@
+/*!
+ * sq-cover.css v1.0.0
+ * Page cover engine for Squarespace 7.1. SWTL Design.
+ * The script builds the pieces. This file moves them.
+ */
+
+/* ------------------------------------------------------------
+   1. The cover layer
+   ------------------------------------------------------------ */
+
+.sq-cover {
+  /* Colours follow the Site Styles palette. Fallbacks are for the demo page. */
+  --sqc-color: hsla(var(--black-hsl, 0, 0%, 7%), 1);
+  --sqc-color-2: hsla(var(--accent-hsl, 0, 0%, 45%), 1);
+  --sqc-label-color: hsla(var(--white-hsl, 0, 0%, 100%), 1);
+
+  /* Timing. The script sets these for each open and close. */
+  --sqc-piece-duration: 0.6s;
+  --sqc-stagger: 0s;
+  --sqc-lead: 0s;
+  --sqc-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--sqc-z, 99999);
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Inside the native overlay menu the cover sits behind the links. */
+.sq-cover--in-menu {
+  position: absolute;
+  z-index: 0;
+}
+
+.sq-cover[data-state="opening"],
+.sq-cover[data-state="covered"],
+.sq-cover[data-state="closing"] {
+  visibility: visible;
+}
+
+/* Block clicks on the page while it is covered for a page change. */
+.sq-cover:not(.sq-cover--in-menu)[data-state="opening"],
+.sq-cover:not(.sq-cover--in-menu)[data-state="covered"] {
+  pointer-events: auto;
+}
+
+/* ------------------------------------------------------------
+   2. Pieces
+   Each piece gets its start position (--sqc-from), its exit
+   position (--sqc-to) and its place in the stagger order
+   (--d in, --dr reversed, --do out) from the script.
+   ------------------------------------------------------------ */
+
+.sq-cover__piece {
+  position: absolute;
+  background-color: var(--sqc-color);
+  transform: var(--sqc-from, none);
+  transform-origin: var(--sqc-origin, 50% 50%);
+  opacity: var(--sqc-from-opacity, 1);
+  transition-property: transform, opacity;
+  transition-duration: var(--sqc-piece-duration);
+  transition-timing-function: var(--sqc-ease);
+  transition-delay: calc(var(--sqc-lead) + var(--d, 0) * var(--sqc-stagger));
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.sq-cover__piece--second {
+  background-color: var(--sqc-color-2);
+}
+
+/* Covered: every piece rests in place. */
+.sq-cover[data-state="opening"] .sq-cover__piece,
+.sq-cover[data-state="covered"] .sq-cover__piece {
+  transform: none;
+  opacity: 1;
+}
+
+/* Close, reversed: last piece in is the first piece out. */
+.sq-cover[data-state="closing"] .sq-cover__piece {
+  transition-delay: calc(var(--dr, 0) * var(--sqc-stagger));
+}
+
+/* Close, through: pieces carry on in the same direction. */
+.sq-cover[data-state="closing"][data-exit="through"] .sq-cover__piece {
+  transform: var(--sqc-to, var(--sqc-from, none));
+  opacity: var(--sqc-to-opacity, var(--sqc-from-opacity, 1));
+  transition-delay: calc(var(--do, 0) * var(--sqc-stagger));
+}
+
+/* Idle: snap back to the start with no animation. */
+.sq-cover[data-state="idle"] .sq-cover__piece,
+.sq-cover[data-state="idle"] .sq-cover__line,
+.sq-cover[data-state="idle"] .sq-cover__label {
+  transition: none;
+}
+
+/* ------------------------------------------------------------
+   3. Thin lines (stepped-bars preset)
+   They run out from the centre before the bars build.
+   ------------------------------------------------------------ */
+
+.sq-cover__line {
+  position: absolute;
+  background-color: var(--sqc-color);
+  transform: var(--sqc-from, scaleX(0));
+  transition: transform var(--sqc-lead) cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.sq-cover[data-state="opening"] .sq-cover__line,
+.sq-cover[data-state="covered"] .sq-cover__line {
+  transform: none;
+}
+
+/* Hidden as soon as the close starts. */
+.sq-cover[data-state="closing"] .sq-cover__line {
+  opacity: 0;
+  transition: none;
+}
+
+/* ------------------------------------------------------------
+   3b. Image (drift preset)
+   The image fades in over the colour and keeps moving slowly.
+   ------------------------------------------------------------ */
+
+.sq-cover__piece--image {
+  background-color: transparent;
+}
+
+.sq-cover__drift {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image: var(--sqc-image, none);
+  background-position: center;
+  background-size: cover;
+  opacity: var(--sqc-image-opacity, 0.45);
+  animation: sq-cover-drift 24s ease-in-out infinite alternate;
+}
+
+.sq-cover[data-state="idle"] .sq-cover__drift {
+  animation-play-state: paused;
+}
+
+@keyframes sq-cover-drift {
+  from {
+    transform: scale(1) rotate(-6deg);
+  }
+  to {
+    transform: scale(1.18) rotate(-12deg);
+  }
+}
+
+/* ------------------------------------------------------------
+   4. Optional label (text or image) shown while covered
+   ------------------------------------------------------------ */
+
+.sq-cover__label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: 80%;
+  transform: translate(-50%, -50%);
+  color: var(--sqc-label-color);
+  font-family: var(--heading-font-font-family, inherit);
+  font-weight: var(--heading-font-font-weight, inherit);
+  letter-spacing: var(--heading-font-letter-spacing, inherit);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+
+.sq-cover__label img {
+  display: block;
+  max-width: 100%;
+  max-height: 30vh;
+}
+
+.sq-cover[data-state="covered"] .sq-cover__label {
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+/* ------------------------------------------------------------
+   5. Native overlay menu
+   These rules only apply once the script has added
+   "sq-cover-menu" to <html>. Without the script the native
+   menu is untouched.
+   ------------------------------------------------------------ */
+
+/* The cover replaces the flat menu background. */
+html.sq-cover-menu .header-menu .header-menu-bg {
+  opacity: 0;
+}
+
+/* The menu no longer fades as a whole. The cover does the reveal. */
+html.sq-cover-menu .header-menu {
+  opacity: 1;
+  transition: none;
+}
+
+/* Keep the menu on screen until the cover has finished closing. */
+html.sq-cover-menu.sq-cover-active .header-menu {
+  visibility: visible;
+}
+
+/* Links wait for the cover, then fade in. They leave fast. */
+html.sq-cover-menu .header-menu .header-menu-nav {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+
+html.sq-cover-menu.sq-cover-covered .header-menu .header-menu-nav {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* ------------------------------------------------------------
+   6. Page load reveal
+   The header snippet adds "sq-cover-pending" before first
+   paint so the new page never flashes uncovered.
+   ------------------------------------------------------------ */
+
+html.sq-cover-pending::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 99998;
+  background-color: var(--sqc-pending-color, hsla(var(--black-hsl, 0, 0%, 7%), 1));
+}

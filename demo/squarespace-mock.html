@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sq-cover on native Squarespace markup</title>
+  <link rel="stylesheet" href="mock/squarespace-native.css">
+
+
+  <!-- ===== Install, part 1: Header Code Injection ===== -->
+  <link rel="stylesheet" href="../sq-cover.css">
+  <script>
+    window.sqCover = {
+      menu: { preset: 'stepped-bars' },
+      links: false,
+      load: false
+    };
+  </script>
+</head>
+<body class="header-overlay-alignment-center">
+  <div id="siteWrapper" class="site-wrapper">
+
+    <!-- Native header markup, as Squarespace 7.1 renders it -->
+    <header class="header theme-col--primary" id="header" data-section-id="header" data-header-style="dynamic" tabindex="-1">
+      <div class="header-announcement-bar-wrapper">
+        <div class="header-inner" data-test="header-inner">
+
+          <div class="header-display-desktop" data-content-field="site-title">
+            <div class="header-title-nav-wrapper">
+              <div class="header-title">
+                <div class="header-title-text">
+                  <a href="#">Halden &amp; Rowe</a>
+                </div>
+              </div>
+              <div class="header-nav">
+                <div class="header-nav-wrapper">
+                  <nav class="header-nav-list">
+                    <div class="header-nav-item"><a href="#work">Work</a></div>
+                    <div class="header-nav-item"><a href="#studio">Studio</a></div>
+                    <div class="header-nav-item"><a href="#services">Services</a></div>
+                    <div class="header-nav-item"><a href="#journal">Journal</a></div>
+                    <div class="header-nav-item"><a href="#careers">Careers</a></div>
+                    <div class="header-nav-item"><a href="#press">Press</a></div>
+                  </nav>
+                </div>
+              </div>
+            </div>
+            <div class="header-burger" data-animation-role="header-element">
+              <button class="header-burger-btn burger" data-test="header-burger">
+                <span class="js-header-burger-open-title visually-hidden">Open Menu</span>
+                <span hidden class="js-header-burger-close-title visually-hidden">Close Menu</span>
+                <div class="burger-box">
+                  <div class="burger-inner header-menu-icon-doubleLineHamburger">
+                    <div class="top-bun"></div>
+                    <div class="patty"></div>
+                    <div class="bottom-bun"></div>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="header-display-mobile" data-content-field="site-title">
+            <div class="header-title-nav-wrapper">
+              <div class="header-title">
+                <div class="header-title-text">
+                  <a href="#">Halden &amp; Rowe</a>
+                </div>
+              </div>
+            </div>
+            <div class="header-burger" data-animation-role="header-element">
+              <button class="header-burger-btn burger" data-test="header-burger">
+                <span class="js-header-burger-open-title visually-hidden">Open Menu</span>
+                <span hidden class="js-header-burger-close-title visually-hidden">Close Menu</span>
+                <div class="burger-box">
+                  <div class="burger-inner header-menu-icon-doubleLineHamburger">
+                    <div class="top-bun"></div>
+                    <div class="patty"></div>
+                    <div class="bottom-bun"></div>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Native overlay menu. Links come from the Pages panel. -->
+      <div class="header-menu header-menu--folder-list" data-section-id="overlay-nav" data-test="header-menu">
+        <div class="header-menu-bg theme-bg--primary"></div>
+        <div class="header-menu-nav">
+          <nav class="header-menu-nav-list">
+            <div data-folder="root" class="header-menu-nav-folder">
+              <div class="header-menu-nav-folder-content">
+                <div class="header-menu-nav-wrapper">
+                  <div class="container header-menu-nav-item">
+                    <a href="#work">
+                      <div class="header-menu-nav-item-content">Work</div>
+                    </a>
+                  </div>
+                  <div class="container header-menu-nav-item">
+                    <a data-folder-id="/studio" href="/studio">
+                      <div class="header-menu-nav-item-content header-menu-nav-item-content-folder">
+                        <span class="visually-hidden">Folder:</span>
+                        <span class="header-nav-folder-title-text">Studio</span>
+                      </div>
+                    </a>
+                  </div>
+                  <div data-folder="/studio" class="header-menu-nav-folder">
+                    <div class="header-menu-nav-folder-content">
+                      <div class="header-menu-controls container header-menu-nav-item">
+                        <a class="header-menu-controls-control header-menu-controls-control--active" data-action="back" href="/">
+                          <span>Back</span>
+                        </a>
+                      </div>
+                      <div class="container header-menu-nav-item">
+                        <a href="#about">
+                          <div class="header-menu-nav-item-content">About</div>
+                        </a>
+                      </div>
+                      <div class="container header-menu-nav-item">
+                        <a href="#people">
+                          <div class="header-menu-nav-item-content">People</div>
+                        </a>
+                      </div>
+                      <div class="container header-menu-nav-item">
+                        <a href="#approach">
+                          <div class="header-menu-nav-item-content">Approach</div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="container header-menu-nav-item">
+                    <a href="#services">
+                      <div class="header-menu-nav-item-content">Services</div>
+                    </a>
+                  </div>
+                  <div class="container header-menu-nav-item header-menu-nav-item--collection">
+                    <a href="#journal">
+                      <div class="header-menu-nav-item-content">Journal</div>
+                    </a>
+                  </div>
+                  <div class="container header-menu-nav-item">
+                    <a href="#careers">
+                      <div class="header-menu-nav-item-content">Careers</div>
+                    </a>
+                  </div>
+                  <div class="container header-menu-nav-item">
+                    <a href="#press">
+                      <div class="header-menu-nav-item-content">Press</div>
+                    </a>
+                  </div>
+                </div>
+                <div class="header-menu-actions social-accounts"></div>
+                <div class="header-menu-cta">
+                  <a class="theme-btn--primary btn sqs-button-element--primary" href="#contact">Start a project</a>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="page" class="container" role="main">
+      <article class="sections" id="sections">
+        <section class="page-section" data-section-id="demo-1">
+          <h1>The native menu, opened by the cover.</h1>
+          <p>sq-cover on its own leaves the native layout alone. The burger shows below the native mobile breakpoint, so narrow this window to under 800px, then open the menu.</p>
+        </section>
+        <section class="page-section page-section--alt" data-section-id="demo-2">
+          <p>A second section, so the push style has something to move.</p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="sections" id="footer-sections">
+      <!-- A native text block in the footer. The menu copies it into the small column. -->
+      <div class="sqs-block html-block sqs-block-html" id="menu-contact">
+        <div class="sqs-html-content">
+          <p>12 Harbour Lane, Portland<br><a href="mailto:hello@example.com">hello@example.com</a><br><a href="tel:+15550100">555 0100</a></p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+  <!-- Stands in for Squarespace's own header script -->
+  <script src="mock/squarespace-native.js"></script>
+
+  <!-- ===== Install, part 2: Footer Code Injection ===== -->
+  <script src="../sq-cover.js"></script>
+</body>
+</html>

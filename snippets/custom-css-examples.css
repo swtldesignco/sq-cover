@@ -1,0 +1,30 @@
+/* ============================================================
+   NN. SQ-COVER
+   Paste as its own numbered section in Design > Custom CSS.
+   Custom CSS runs through an old LESS engine, so every value
+   that uses var() inside hsla() or calc() is wrapped in ~"...".
+   ============================================================ */
+
+/* Cover colour: Site Styles accent instead of black */
+.sq-cover {
+  --sqc-color: ~"hsla(var(--accent-hsl), 1)";
+}
+
+/* Second colour for the stacked preset */
+.sq-cover {
+  --sqc-color-2: ~"hsla(var(--lightAccent-hsl), 1)";
+}
+
+/* Label colour and size */
+.sq-cover {
+  --sqc-label-color: ~"hsla(var(--white-hsl), 1)";
+}
+
+.sq-cover__label {
+  font-size: 2rem;
+}
+
+/* Only the cover inside the menu */
+.sq-cover--in-menu {
+  --sqc-color: ~"hsla(var(--darkAccent-hsl), 1)";
+}

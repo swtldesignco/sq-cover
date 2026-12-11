@@ -1,0 +1,62 @@
+<!-- Page change with no script: cross-document view transitions -->
+<!-- Paste in Settings > Advanced > Code Injection > Header -->
+<!-- This must be a <style> tag here. Custom CSS (LESS) rejects @view-transition. -->
+<!-- Use this OR the sq-cover "links" trigger. Not both. -->
+
+<style>
+  /* Both pages opt in. Same-origin page changes then animate. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Old page fades out, new page fades in. */
+  ::view-transition-old(root) {
+    animation: sq-vt-out 0.3s ease both;
+  }
+
+  ::view-transition-new(root) {
+    animation: sq-vt-in 0.45s ease both;
+  }
+
+  @keyframes sq-vt-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sq-vt-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Option: the new page wipes up over the old one.
+     To use it, replace the two rules above with these two.
+
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: sq-vt-wipe-up 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  */
+
+  @keyframes sq-vt-wipe-up {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* Reduced motion: no animation at all. */
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+</style>

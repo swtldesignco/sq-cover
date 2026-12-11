@@ -1,0 +1,410 @@
+/*
+ * Test double for the native Squarespace 7.1 header and overlay menu.
+ * The rules below repeat what Squarespace ships (read from a live 7.1 site
+ * on 2026-12-11) so the components meet the same starting styles here.
+ * Not part of any install.
+ */
+
+:root {
+  --white-hsl: 40, 30%, 97%;
+  --black-hsl: 210, 14%, 9%;
+  --accent-hsl: 14, 78%, 52%;
+  --lightAccent-hsl: 40, 22%, 90%;
+  --darkAccent-hsl: 210, 12%, 26%;
+  --menuOverlayBackgroundColor: hsla(var(--black-hsl), 1);
+  --menuOverlayNavigationLinkColor: hsla(var(--white-hsl), 1);
+  --navigationLinkColor: hsla(var(--black-hsl), 1);
+  --header-height: calc(4vw + 40px);
+  --pagePadding: 4vw;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+  color: hsla(var(--black-hsl), 1);
+  background: hsla(var(--white-hsl), 1);
+}
+
+body.header--menu-open {
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Header */
+.header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 10;
+}
+
+/* This wrapper sits above the open menu, so the title and burger stay visible. */
+.header .header-announcement-bar-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 2vw var(--pagePadding);
+}
+
+.header-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+}
+
+.header-display-desktop {
+  position: relative;
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.header-display-mobile {
+  display: none;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.header-title-nav-wrapper {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-title-text a {
+  font-size: 1.5rem;
+  color: var(--navigationLinkColor);
+  text-decoration: none;
+}
+
+.header--menu-open .header-title-text a {
+  color: var(--menuOverlayNavigationLinkColor);
+}
+
+.header-nav-list {
+  display: flex;
+  gap: 2rem;
+}
+
+.header-nav-item a {
+  color: var(--navigationLinkColor);
+  text-decoration: none;
+}
+
+.header-burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.burger {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+}
+
+.burger-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+}
+
+.burger-inner {
+  width: 100%;
+  height: 100%;
+}
+
+.burger-inner .top-bun,
+.burger-inner .patty,
+.burger-inner .bottom-bun {
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  margin: auto;
+  width: 100%;
+  height: 1px;
+  background-color: var(--navigationLinkColor);
+  transition: transform 250ms cubic-bezier(.2, .6, .3, 1), width 250ms cubic-bezier(.2, .6, .3, 1);
+}
+
+.burger-inner.header-menu-icon-doubleLineHamburger .top-bun {
+  transform: translatey(-5.5px);
+}
+
+.burger-inner.header-menu-icon-doubleLineHamburger .bottom-bun {
+  transform: translatey(5.5px);
+}
+
+.burger-inner.header-menu-icon-doubleLineHamburger .patty {
+  transform: scale(0);
+}
+
+.burger--active .burger-inner .top-bun {
+  transform: translatex(3.5px) rotate(-135deg);
+  width: 28px;
+}
+
+.burger--active .burger-inner .bottom-bun {
+  transform: translatex(3.5px) rotate(135deg);
+  width: 28px;
+}
+
+.header--menu-open .header .header-burger .top-bun,
+.header--menu-open .header .header-burger .patty,
+.header--menu-open .header .header-burger .bottom-bun {
+  background-color: var(--menuOverlayNavigationLinkColor);
+}
+
+/* Overlay menu */
+.header-menu {
+  position: fixed;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  user-select: none;
+  text-align: center;
+  pointer-events: auto;
+  font-size: 1.2em;
+  transition: visibility 600ms cubic-bezier(.4, 0, .2, 1), opacity 400ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.header-menu-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--menuOverlayBackgroundColor);
+}
+
+.header-menu-nav {
+  display: flex;
+  flex-grow: 1;
+}
+
+.header-menu-nav-list {
+  position: relative;
+  flex-grow: 1;
+  width: 100%;
+  transform: translatey(20px);
+  transition: transform 600ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.header-menu-nav-folder {
+  position: absolute;
+  display: flex;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  justify-content: flex-start;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  transform: translatex(100%);
+  transition: transform 600ms cubic-bezier(.4, 0, .2, 1);
+  flex-direction: column;
+}
+
+.header-menu-nav-folder[data-folder="root"] {
+  transform: translatex(0%);
+}
+
+.header-menu-nav-folder-content {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-grow: 1;
+  flex-shrink: 0;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.header-menu-nav-folder--active {
+  transform: translatex(0);
+}
+
+.header-menu-nav-folder--open {
+  transform: translatex(-100%) !important;
+}
+
+.header-menu-nav-item {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: var(--pagePadding);
+  padding-right: var(--pagePadding);
+}
+
+.header-menu-nav-item a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin: 3vw 5vw;
+  font-size: 8.5vmin;
+  line-height: 1.1;
+  color: var(--menuOverlayNavigationLinkColor);
+  text-decoration: none;
+  transition: opacity 250ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.header-menu-nav-item-content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.header-menu-controls {
+  padding-bottom: 10px;
+  font-size: .85em;
+  opacity: .5;
+}
+
+.header-menu-actions,
+.header-menu-cta {
+  transform: translatey(100%);
+  transition: transform 600ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.header-menu-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 20px;
+  margin-bottom: 6vw;
+}
+
+.header-menu-actions:empty {
+  display: none;
+}
+
+.header-menu-cta a {
+  display: inline-block;
+  text-align: center;
+  box-sizing: border-box;
+  margin: 4vw 6vw 6vw;
+  min-width: 210px;
+  padding: 1rem 2rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  color: hsla(var(--black-hsl), 1);
+  text-decoration: none;
+  background-color: hsla(var(--white-hsl), 1);
+}
+
+.header--menu-open .header-menu .header-menu-nav-list {
+  transform: translatey(0);
+}
+
+.header--menu-open .header-menu .header-menu-actions,
+.header--menu-open .header-menu .header-menu-cta {
+  transform: translatey(0);
+}
+
+@media screen and (min-width: 576px) {
+  .header-menu-nav-item a {
+    font-size: 6.6vmin;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .header-menu-nav-item a {
+    font-size: 6vmin;
+  }
+}
+
+/* The native mobile breakpoint. The overlay menu only opens inside it. */
+@media only screen and (pointer: coarse) and (max-width: 1024px), screen and (max-width: 799px) {
+  .header-display-desktop {
+    display: none;
+  }
+
+  .header-display-mobile {
+    display: flex;
+  }
+
+  .header-burger {
+    display: flex;
+  }
+
+  .header--menu-open .header-menu {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Page content */
+.page-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: calc(var(--header-height) + 4vw) var(--pagePadding) 6vw;
+}
+
+.page-section h1 {
+  max-width: 14ch;
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.page-section p {
+  max-width: 48ch;
+  margin: 0 0 1rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.page-section--alt {
+  min-height: 60vh;
+  background: hsla(var(--lightAccent-hsl), 1);
+}
+
+#footer-sections {
+  padding: 4vw var(--pagePadding);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  color: hsla(var(--white-hsl), 1);
+  background: hsla(var(--darkAccent-hsl), 1);
+}
+
+#footer-sections a {
+  color: inherit;
+}

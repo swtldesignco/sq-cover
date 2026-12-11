@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Abstract stand-in for a photo. Demo only. -->
+  <rect width="1600" height="1000" fill="#1c2733"/>
+  <polygon points="0,0 620,0 380,1000 0,1000" fill="#2b3a4a"/>
+  <polygon points="700,0 1600,0 1600,420 980,560" fill="#3a4c5f"/>
+  <polygon points="980,560 1600,420 1600,1000 760,1000" fill="#25323f"/>
+  <g stroke="#4d6278" stroke-width="3" fill="none">
+    <path d="M40 0 L-200 1000 M140 0 L-100 1000 M240 0 L0 1000 M340 0 L100 1000 M440 0 L200 1000 M540 0 L300 1000"/>
+    <path d="M1020 600 L1600 470 M1000 680 L1600 560 M960 770 L1600 660 M900 860 L1600 770 M840 950 L1600 880"/>
+    <path d="M760 40 L1600 120 M780 140 L1600 220 M830 240 L1600 320"/>
+  </g>
+</svg>

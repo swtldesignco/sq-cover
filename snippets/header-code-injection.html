@@ -1,0 +1,41 @@
+<!-- sq-cover: settings, styles, and the page-load guard -->
+<!-- Paste in Settings > Advanced > Code Injection > Header -->
+
+<script>
+  /* Global settings. Remove any line to use its default. */
+  window.sqCover = {
+    preset: 'stepped-bars',
+    menu: true,
+    links: false,
+    load: false
+  };
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/swtldesignco/sq-cover@1/sq-cover.min.css">
+
+<script>
+  /* Start the page covered when the last page asked for a reveal.
+     Only needed when "links" or "load" is on. */
+  (function () {
+    var next = null;
+    try {
+      next = sessionStorage.getItem('sqcover:next');
+    } catch (e) {
+      return;
+    }
+    if (!next && !(window.sqCover && window.sqCover.load)) {
+      return;
+    }
+    var root = document.documentElement;
+    try {
+      root.style.setProperty('--sqc-pending-color', JSON.parse(next).color || '');
+    } catch (e) {
+      /* keep the default colour */
+    }
+    root.classList.add('sq-cover-pending');
+    /* Safety net: never leave the page covered if the script fails to load. */
+    setTimeout(function () {
+      root.classList.remove('sq-cover-pending');
+    }, 4000);
+  })();
+</script>

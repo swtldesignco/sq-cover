@@ -1,0 +1,14 @@
+{
+  "name": "sq-cover",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Squarespace 7.1 component. SWTL Design.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "terser sq-cover.js --compress --mangle --comments '/^!/' --output sq-cover.min.js && csso sq-cover.css --output sq-cover.min.css"
+  },
+  "devDependencies": {
+    "csso-cli": "^4.0.2",
+    "terser": "^5.31.0"
+  }
+}
