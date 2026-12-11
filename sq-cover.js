@@ -57,7 +57,11 @@
     'split':        { stagger: 0 },
     'fade':         { stagger: 0 },
     'tiles':        { stagger: 0.035, rows: 6, columns: 10 },
-    'stepped-bars': { stagger: 0.014, rows: 13, columns: 12, lead: 0.25, easing: 'out' },
+    // Timing taken from the reference build: each bar 0.3s, 0.032s per step.
+    'stepped-bars': {
+      stagger: 0.032, rows: 13, columns: 12, openDuration: 0.46, closeDuration: 0.46,
+      easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)', closeEasing: 'cubic-bezier(0.75, 0, 0.8, 0.25)'
+    },
     'slats':        { stagger: 0.0075, rows: 64, columns: 64 },
     'drift':        { stagger: 0 }
   };
@@ -177,6 +181,11 @@
     o.closeDuration = Math.max(0, num(o.closeDuration, DEFAULTS.closeDuration));
     o.hold = Math.max(0, num(o.hold, DEFAULTS.hold));
     o.lead = preset.lead || 0;
+    // A preset may bring its own timing. Anything the site sets still wins.
+    if (preset.openDuration && !userSet('openDuration', triggerCfg, overrides)) { o.openDuration = preset.openDuration; }
+    if (preset.closeDuration && !userSet('closeDuration', triggerCfg, overrides)) { o.closeDuration = preset.closeDuration; }
+    o.closeEasing = '';
+    if (preset.closeEasing && !userSet('easing', triggerCfg, overrides)) { o.closeEasing = preset.closeEasing; }
     if (o.origin === 'center') { o.origin = 'centre'; }
     if (o.easing === DEFAULTS.easing && preset.easing && !userSet('easing', triggerCfg, overrides)) {
       o.easing = preset.easing;
@@ -362,7 +371,9 @@
   }
 
   function buildSteppedBars(o) {
-    // A stepped pyramid. The middle of the screen leads and the edges follow.
+    // Every row is cut into bars. Each bar grows from its own edge.
+    // The middle bars start first and the outer bars follow, one step apart,
+    // so each row looks like a stepped pyramid while it builds.
     var pieces = [];
     var vertical = isVertical(o.direction);
     var w = 100 / o.columns;
@@ -372,15 +383,10 @@
     var col;
     for (row = 0; row < o.rows; row++) {
       for (col = 0; col < o.columns; col++) {
-        var step;   // how far the cell is from the edge the bars grow from
-        var spread; // how far the cell is from the middle of the pyramid
-        if (vertical) {
-          step = (o.direction === 'up') ? o.rows - 1 - row : row;
-          spread = Math.abs(col - (o.columns - 1) / 2);
-        } else {
-          step = (o.direction === 'left') ? o.columns - 1 - col : col;
-          spread = Math.abs(row - (o.rows - 1) / 2);
-        }
+        // How many steps this bar is from the middle (0 is the middle pair).
+        var steps = vertical ?
+          Math.floor(Math.abs(col + 0.5 - o.columns / 2)) :
+          Math.floor(Math.abs(row + 0.5 - o.rows / 2));
         pieces.push({
           x: col * w,
           y: row * h,
@@ -388,16 +394,21 @@
           h: h,
           from: vertical ? 'scaleY(0)' : 'scaleX(0)',
           origin: edge[o.direction] || edge.up,
-          d: Math.round(step + spread)
+          d: steps
         });
       }
     }
-    // Thin lines on the row (or column) edges. They run out from the centre first.
+    // Thin lines along the edge each row grows from. They run out from the centre.
     var count = vertical ? o.rows : o.columns;
-    for (var i = 1; i < count; i++) {
-      pieces.push(vertical ?
-        { line: true, css: { left: '0', top: (i * h) + '%', width: '100%', height: '1px' }, from: 'scaleX(0)' } :
-        { line: true, css: { top: '0', left: (i * w) + '%', height: '100%', width: '1px' }, from: 'scaleY(0)' });
+    for (var i = 0; i < count; i++) {
+      var at;
+      if (vertical) {
+        at = (o.direction === 'down') ? (i * h) + '%' : 'calc(' + ((i + 1) * h) + '% - 1.5px)';
+        pieces.push({ line: true, css: { left: '0', top: at, width: '100%', height: '1.5px' }, from: 'scaleX(0)' });
+      } else {
+        at = (o.direction === 'right') ? (i * w) + '%' : 'calc(' + ((i + 1) * w) + '% - 1.5px)';
+        pieces.push({ line: true, css: { top: '0', left: at, height: '100%', width: '1.5px' }, from: 'scaleY(0)' });
+      }
     }
     return pieces;
   }
@@ -647,6 +658,7 @@
 
     el.setAttribute('data-exit', exit);
     setTiming(o.closeDuration, 0, o.stagger);
+    if (o.closeEasing) { el.style.setProperty('--sqc-ease', o.closeEasing); }
     setState('closing');
     emit('close', detail());
 

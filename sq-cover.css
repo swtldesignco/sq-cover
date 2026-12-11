@@ -102,14 +102,14 @@
 
 /* ------------------------------------------------------------
    3. Thin lines (stepped-bars preset)
-   They run out from the centre before the bars build.
+   They run out from the centre as the bars build.
    ------------------------------------------------------------ */
 
 .sq-cover__line {
   position: absolute;
   background-color: var(--sqc-color);
   transform: var(--sqc-from, scaleX(0));
-  transition: transform var(--sqc-lead) cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.26s cubic-bezier(0.2, 0.75, 0.25, 1);
   will-change: transform;
 }
 
