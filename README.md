@@ -117,10 +117,10 @@ of these same settings, which then applies to that trigger only.
 | `columns` | preset default | number | Columns of pieces |
 | `color` | Site Styles black. Menu: the menu overlay colour | any CSS colour | Cover colour |
 | `color2` | Site Styles accent | any CSS colour | Second colour (`stacked`) |
-| `openDuration` | `0.8` | seconds | Time to cover the screen |
-| `closeDuration` | `0.55` | seconds | Time to clear it. Faster than open |
+| `openDuration` | `0.8` (`stepped-bars`: `0.46`) | seconds | Time to cover the screen |
+| `closeDuration` | `0.55` (`stepped-bars`: `0.46`) | seconds | Time to clear it. Faster than open |
 | `hold` | `0.1` | seconds | Time to stay covered before a page change |
-| `easing` | `'smooth'` (`stepped-bars`: `'out'`) | `smooth` `expo` `out` `linear` `snappy` `bouncy`, or any CSS easing | Motion curve |
+| `easing` | `'smooth'` (`stepped-bars`: its own open and close curves) | `smooth` `expo` `out` `linear` `snappy` `bouncy`, or any CSS easing | Motion curve |
 | `stagger` | preset default | seconds | Delay between one piece and the next |
 | `tile` | `'scale'` | `scale` `slide` `fade` | How each tile arrives (`tiles`) |
 | `image` | none | image URL | Image shown over the colour (`drift`). Use an image uploaded to the site |
@@ -142,7 +142,7 @@ of these same settings, which then applies to that trigger only.
 | `split` | Two halves meet. `origin: 'centre'` grows them from the middle line | `direction`, `origin` | none | `0` |
 | `fade` | Plain fade | none | none | `0` |
 | `tiles` | Grid of tiles. `edge` is a linear wave, `centre` is a ripple | `direction`, `origin`, `tile` | 6 × 10 | `0.035` |
-| `stepped-bars` | Thin lines run out from the centre (0.25s), then a stepped pyramid builds, tallest in the middle | `direction` | 13 × 12 | `0.014` |
+| `stepped-bars` | Thin lines run out from the centre while every row builds in steps, middle bars first. Brings its own timing: 0.46s open and close | `direction` | 13 × 12 | `0.032` |
 | `slats` | Many thin slats thicken until they join. The wave crosses the screen, and the reveal follows in the same direction. `up`/`down` use `rows`, `left`/`right` use `columns` | `direction`, `origin` | 64 × 64 | `0.0075` |
 | `drift` | The colour fades in with a slowly turning image over it. On a page change the image zooms through and fades | `image`, `color` | none | `0` |
 
@@ -312,9 +312,9 @@ Serve the repo folder with any static server. Opening the files directly also wo
 
 ## Open items
 
-- **`stepped-bars` is rebuilt from the written description, not ported from the reference code.**
-  The reference site needs a password, so the original script and CSS were not read.
-  Compare the two side by side and adjust rows, columns, timing and the growth edge.
+- `stepped-bars` now uses the grid, order, timing and easing read from the first
+  reference site on 2026-12-11 (13 rows, 12 columns, 0.3s per bar, 0.032s per step, lines
+  0.26s). Not yet compared on screen, side by side.
 - `slats` follows the reference page transition and `drift` follows the reference menu,
   both from frame-by-frame review of the two reference videos on 2026-12-11. Timing and slat
   count are matched by eye. Final preset names are open.
