@@ -2,8 +2,8 @@
 
 Page cover engine for **Squarespace 7.1**. An animated layer covers the screen, then
 reveals the native overlay menu or the next page. One engine, ten named presets.
-Repo: <https://github.com/swtldesignco/sq-cover> · Version **1.0.0** · Status: **awaiting
-demo approval. Not yet on a Squarespace site.**
+Repo: <https://github.com/swtldesignco/sq-cover> · Version **1.0.0** · Status: **released
+(1.0.0, Dec 15, 2026). Installed on one client site.**
 
 SWTL Design.
 
@@ -61,7 +61,14 @@ Requires the **Core plan or higher** and Squarespace **7.1**.
 4. Save. Check the **live** site with `?noredirect`. Code injection does not run in the
    editor.
 
-`@1` follows the latest `1.x` tag. Never use `@latest`.
+`@1` follows the latest `1.x` tag. Never use `@latest`. A new `1.x` release reaches sites
+on `@1` within about 12 hours (jsDelivr's cache), and a browser can keep its old copy for
+up to a week: check changes in a private window. To test a change before it is released,
+point both links at a commit id instead of `@1`.
+
+Colour and label settings set on `.sq-cover` in Custom CSS always win over the plugin's
+defaults; no `!important` is needed. In the menu, the cover follows the Site Styles menu
+overlay colour unless you set `--sqc-color` on `.sq-cover--in-menu` or the `color` setting.
 
 ## Step 2: Usage (once per instance)
 
@@ -299,6 +306,7 @@ Serve the repo folder with any static server. Opening the files directly also wo
 
 | Problem | Fix |
 |---|---|
+| Nothing happens on the live site | The `@1` links return 404 until the repo has a `1.0.0` tag. After a release, test in a private window (cache). |
 | Nothing happens in the editor | Expected. Code injection does not run there. Check the live site |
 | Menu opens with the plain native fade | The script did not load, or `menu` is `false`. Check the Footer script tag |
 | New page flashes before the reveal | The page-load guard is missing from Header |
@@ -308,7 +316,9 @@ Serve the repo folder with any static server. Opening the files directly also wo
 
 ## Deployed on
 
-- None yet.
+| Site | Version | Notes |
+| --- | --- | --- |
+| Client site 1 | `@1` | `menu: true` with sq-overlay-menu (`open: 'cover'`). The site's own older menu animation stays hidden under the cover. |
 
 ## Open items
 

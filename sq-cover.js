@@ -570,10 +570,9 @@
     var style = el.style;
     if (o.color) {
       style.setProperty('--sqc-color', o.color);
-    } else if (o.trigger === 'menu') {
-      // Follow the menu overlay colour from Site Styles.
-      style.setProperty('--sqc-color', 'var(--menuOverlayBackgroundColor, hsla(var(--black-hsl, 0, 0%, 7%), 1))');
     } else {
+      // No colour setting: the stylesheet (and Custom CSS) decide. In the menu
+      // that is the menu overlay colour from Site Styles.
       style.removeProperty('--sqc-color');
     }
     if (o.color2) {

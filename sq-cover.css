@@ -8,7 +8,9 @@
    1. The cover layer
    ------------------------------------------------------------ */
 
-.sq-cover {
+/* Settings. :where() gives these defaults no weight, so a value set on
+   .sq-cover in Custom CSS always wins, whatever order the files load in. */
+:where(.sq-cover) {
   /* Colours follow the Site Styles palette. Fallbacks are for the demo page. */
   --sqc-color: hsla(var(--black-hsl, 0, 0%, 7%), 1);
   --sqc-color-2: hsla(var(--accent-hsl, 0, 0%, 45%), 1);
@@ -19,7 +21,14 @@
   --sqc-stagger: 0s;
   --sqc-lead: 0s;
   --sqc-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
 
+/* In the menu, the cover follows the menu overlay colour from Site Styles. */
+:where(.sq-cover--in-menu) {
+  --sqc-color: var(--menuOverlayBackgroundColor, hsla(var(--black-hsl, 0, 0%, 7%), 1));
+}
+
+.sq-cover {
   position: fixed;
   top: 0;
   right: 0;
